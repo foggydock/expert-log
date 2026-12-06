@@ -1435,7 +1435,7 @@ $('#au-signup').onclick = async ()=>{
   if(data.session) authMsg('登録してログインしました。', true);
   else authMsg('確認メールを送りました。リンクを押したあと、同じメール・パスワードで「ログイン」してください。', true);
 };
-$('#btn-logout').onclick = async ()=>{ await supa.auth.signOut(); };
+$('#btn-logout').onclick = async ()=>{ await supa.auth.signOut({ scope: 'local' }); };
 } catch (error) {
   console.error('アプリの起動に失敗しました', error);
   document.querySelector('#au-msg').textContent = 'アプリを起動できませんでした。通信状態を確認し、ページを再読み込みしてください。';
